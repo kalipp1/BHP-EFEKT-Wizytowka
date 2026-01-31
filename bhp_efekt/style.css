@@ -1,0 +1,493 @@
+:root {
+    /* NOWA PALETA KOLORÓW ZGODNA Z IKONĄ "BE" */
+    --primary-color: #1a1a1a; /* Zmiana: Ciemny grafit/Czerń (zamiast granatu) - pasuje do cieni logo */
+    --accent-color: #ff6600;  /* Zmiana: Intensywny Pomarańcz (zamiast żółtego) - kolor litery "B" */
+    
+    --text-dark: #0f172a;
+    --text-light: #f8fafc;
+    --bg-light: #f1f5f9;
+    --bg-white: #ffffff;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Nawigacja */
+.navbar {
+    background: var(--primary-color);
+    color: var(--text-light);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2rem; /* Zwiększamy trochę czcionkę, żeby efekt był lepiej widoczny */
+    font-weight: 900; /* Bardzo gruba czcionka, jak na obrazku */
+    color: var(--text-light); /* Biały kolor tekstu */
+    text-decoration: none;
+    /* Niebieski, twardy cień przesunięty w prawo i w dół */
+    text-shadow: 3px 3px 0px #bbbbbb;
+    letter-spacing: 1px; /* Lekki odstęp między literami */
+}
+
+.highlight {
+    color: var(--accent-color); /* Pomarańczowy kolor tekstu */
+    /* Czerwony/ciemnopomarańczowy, twardy cień */
+    text-shadow: 3px 3px 0px #cc3300;
+    
+    /* NOWE WŁAŚCIWOŚCI: */
+    position: relative; /* Umożliwia przesuwanie elementu względem jego normalnej pozycji */
+    top: 7px; /* Przesuwa napis "EFEKT" w dół o 8 pikseli */
+    margin-left: -8px; /* Przesuwa napis w lewo, aby naszedł na literę "P". */
+    z-index: 1; /* Upewniamy się, że "EFEKT" jest na wierzchu */
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+/* Hero Section */
+.hero {
+    /* Zmieniono gradient na oparty o nowy primary-color (czarny/szary), aby pasował do pomarańczu */
+    background: linear-gradient(rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0.8)), url('image.png');
+    background-size: cover;
+    background-position: center;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--text-light);
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Przycisk Konsultacji */
+.consult {
+    margin-top: 20px;
+    box-shadow: var(--shadow);
+    /* Dodatkowe wymuszenie koloru ramki, żeby pasował do nowego stylu */
+    border: 2px solid var(--accent-color) !important; 
+}
+
+.consult:hover {
+    background-color: var(--accent-color) !important;
+    color: var(--text-light) !important;
+    transform: translateY(-2px);
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: var(--text-light); /* Zmiana na jasny tekst dla lepszego kontrastu na pomarańczowym */
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    /* Zmiana: Ciemniejszy pomarańcz przy najechaniu (wcześniej był tu hardcoded żółty) */
+    background: #e65c00; 
+    transform: translateY(-2px);
+}
+
+/* Sekcje ogólne */
+.section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.bg-light {
+    background-color: var(--bg-light);
+}
+
+/* Grid Layouts */
+.about-grid, .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card, .service-item {
+    background: var(--bg-white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+    
+    /* POPRAWKA: Rezerwujemy miejsce na ramkę (jest przezroczysta) */
+    border-bottom: 3px solid transparent; 
+}
+
+.card:hover, .service-item:hover {
+    /* Teraz zmieniamy tylko kolor, rozmiar się nie zmienia = brak skakania */
+    border-bottom-color: var(--accent-color);
+    
+    /* Opcjonalnie: jeśli chcesz, aby kafelek się lekko unosił (wygląda to profesjonalnie) */
+    transform: translateY(-5px); 
+}
+
+.service-item ul {
+    list-style: none;
+    margin-top: 15px;
+    text-align: left;
+    padding-left: 20px;
+}
+
+.service-item ul li::before {
+    content: "✓";
+    color: var(--accent-color);
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.icon {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+/* Kontakt */
+.contact-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    justify-content: center;
+}
+
+.contact-form {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input, .contact-form textarea {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    outline: none;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(255, 102, 0, 0.2);
+}
+
+/* Footer */
+footer {
+    background: var(--primary-color);
+    color: var(--text-light);
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto;
+}
+
+/* Cookie Banner */
+.cookie-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background: var(--primary-color);
+    color: var(--text-light);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    z-index: 2000;
+    transition: opacity 0.5s ease;
+    border-left: 5px solid var(--accent-color); /* Akcent kolorystyczny w banerze */
+}
+
+.cookie-banner.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.btn-sm {
+    background: var(--accent-color);
+    color: var(--text-light); /* Lepszy kontrast */
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    white-space: nowrap;
+}
+.btn-sm:hover {
+    background: #e65c00;
+}
+
+/* --- Sekcja Opinii (Karuzela) --- */
+
+/* Tło sekcji ciemne (dla kontrastu) */
+.bg-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+.section-title.text-light {
+    color: var(--text-light);
+}
+
+/* Kontener główny - trzyma strzałki i maskę */
+.carousel-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 50px; /* Miejsce na strzałki */
+    
+    /* ZMIANA: Usuwamy stąd overflow: hidden! */
+    /* overflow: hidden;  <-- TO USUŃ */
+    
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+}
+
+/* NOWOŚĆ: Maska - to ona teraz przycina slajdy */
+.carousel-mask {
+    overflow: hidden; /* Tu przenosimy ucinanie */
+    width: 100%;      /* Zajmuje całe miejsce pomiędzy strzałkami */
+    border-radius: 8px; /* Opcjonalnie: zaokrąglenie rogów maski */
+}
+
+/* Prowadnica - bez zmian, ale teraz siedzi w masce */
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+}
+
+/* Prowadnica - to ona trzyma slajdy i się przesuwa */
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out; /* Płynna animacja przesuwu */
+    width: 100%;
+}
+
+/* Pojedynczy slajd */
+.testimonial-slide {
+    /* ZMIANA: flex: 0 0 100% oznacza: nie kurcz się, nie rośnij, trzymaj równe 100% */
+    flex: 0 0 100%; 
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    /* Usuwamy animację fade, bo używamy slidera */
+    animation: none;
+}
+
+/* Karta z opinią - bez zmian, ale upewnij się, że jest flexibel */
+.testimonial-card {
+    background: var(--bg-white);
+    color: var(--text-dark);
+    padding: 40px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    position: relative;
+    height: 100%; /* Żeby karty były równe */
+}
+
+/* Przyciski muszą być na wierzchu */
+.carousel-btn {
+    z-index: 10;
+    background: rgba(255, 102, 0, 0.1); /* Lekkie tło dla lepszej widoczności */
+}
+
+/* "Cydzysłow" ozdobny w tle */
+.testimonial-card::after {
+    content: "\201D"; /* Znak cudzysłowu */
+    font-size: 100px;
+    color: rgba(0,0,0,0.05);
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-family: serif;
+}
+
+.quote {
+    font-size: 1.1rem;
+    font-style: italic;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.stars {
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.client-info h4 {
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.client-info span {
+    font-size: 0.9rem;
+    color: #64748b; /* Szary tekst */
+}
+
+/* Przyciski (Strzałki) */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-btn:hover {
+    background: var(--accent-color);
+    color: var(--text-light);
+}
+
+.prev-btn { left: 0; }
+.next-btn { right: 0; }
+
+/* Kropki pod slajdami */
+.carousel-dots {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.dot {
+    cursor: pointer;
+    height: 12px;
+    width: 12px;
+    margin: 0 5px;
+    background-color: #555;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.6s ease;
+}
+
+.dot.active, .dot:hover {
+    background-color: var(--accent-color);
+}
+
+/* --- 1. Płynne przewijanie dla całej strony --- */
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- 2. Klasy do animacji pojawiania się (Scroll Reveal) --- */
+
+/* Stan początkowy: element jest niewidoczny i przesunięty w dół */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(50px); /* Przesunięcie o 50px w dół */
+    transition: all 0.8s ease-out; /* Animacja trwa 0.8 sekundy */
+    will-change: opacity, transform; /* Optymalizacja wydajności */
+}
+
+/* Stan końcowy: element jest widoczny i wraca na miejsce */
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Opcjonalnie: opóźnienie dla elementów w grupie (np. kafelki usług), 
+   żeby pojawiały się jeden po drugim, a nie wszystkie naraz */
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+
+/* Responsywność dla mobile */
+@media (max-width: 600px) {
+    .carousel-container {
+        padding: 0; /* Usuwamy padding boczny */
+    }
+    .carousel-btn {
+        display: none; /* Ukrywamy strzałki na małych ekranach (zostają kropki lub swipe) */
+    }
+    .testimonial-card {
+        padding: 20px;
+    }
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; 
+    }
+    .hamburger {
+        display: block; 
+        cursor: pointer;
+        font-size: 1.5rem;
+    }
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+}
